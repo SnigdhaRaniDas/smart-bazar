@@ -71,14 +71,8 @@ export const demoApi = {
     if (markets[0]) markets[0].cheapest = true;
     return wait({ item, reference: { market: withDist(catalog.markets[0], p), ...last, reports: 0, cheapest: false }, markets });
   },
-  // The preview has no model, so it always answers with the same sample guesses.
-  recognize: () => {
-    const pick = (slug, confidence) => {
-      const item = catalog.items.find((i) => i.slug === slug), s = history[slug], last = s[s.length - 1];
-      return { item, confidence, price: { item, ...last, change_week_pct: pct(s, 7), change_month_pct: pct(s, 30) } };
-    };
-    return new Promise((res) => setTimeout(() => res({ backend: "demo", guesses: [pick("hilsa", 0.86), pick("pangas", 0.08), pick("rui", 0.03)] }), 900));
-  },
+  // The preview has no model, so it does not guess: it says so and lets the user pick.
+  recognize: () => new Promise((res) => setTimeout(() => res({ backend: "demo", guesses: [] }), 600)),
   photoFeedback: () => wait({ ok: true }),
   report: ({ item, market, price }) => {
     const s = history[item], ref = mid(s[s.length - 1]);

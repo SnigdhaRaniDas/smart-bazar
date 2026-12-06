@@ -53,8 +53,7 @@ export default function PhotoSearch({ lang, t, onOpen }) {
               : !result ? <p className="muted">{t.recognizing}</p>
               : (
                 <>
-                  {DEMO && <p className="muted">{t.demoPhoto}</p>}
-                  {unsure && <p className="muted">{t.notSure}</p>}
+                  {DEMO ? <p className="muted">{t.demoPhoto}</p> : unsure && <p className="muted">{t.notSure}</p>}
                   <ol className="guesses">
                     {result.guesses.filter((g) => g.item).map((g, i) => (
                       <li key={g.item.slug} className={i === 0 && !unsure ? "best" : ""}>
