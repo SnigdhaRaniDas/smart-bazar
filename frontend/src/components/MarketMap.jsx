@@ -6,6 +6,8 @@ import { num } from "../i18n";
 export default function MarketMap({ markets, me, lang, t }) {
   const center = me ? [me.lat, me.lng] : [23.7806, 90.4]; // Dhaka
   return (
+    <>
+    {import.meta.env.VITE_DEMO === "true" && <p className="muted">{t.demoMap}</p>}
     <MapContainer center={center} zoom={12} scrollWheelZoom={false} className="map">
       <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
       {me && <CircleMarker center={[me.lat, me.lng]} radius={7} pathOptions={{ color: "#2b7bb9", fillOpacity: 0.9 }} />}
@@ -19,5 +21,6 @@ export default function MarketMap({ markets, me, lang, t }) {
         </CircleMarker>
       ))}
     </MapContainer>
+    </>
   );
 }

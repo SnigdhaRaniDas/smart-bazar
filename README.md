@@ -34,6 +34,11 @@ npm run dev                        # http://localhost:5173
 
 Run the tests with `cd backend && pytest`.
 
+### Design preview without a server
+
+`cd frontend && npm run build:demo` builds the app into `frontend/dist-demo/` with an
+in-browser fake API and sample prices, so it can be opened as a static page anywhere.
+
 ## Getting prices
 
 | Command | What it does |

@@ -24,11 +24,16 @@ export default function MarketCompare({ item, lang, t }) {
   useEffect(load, [load]);
 
   function locate() {
-    if (!navigator.geolocation) return setLocState("denied");
+    const fail = () => {
+      // The design preview can't ask for location, so it pretends you are at Karwan Bazar.
+      if (import.meta.env.VITE_DEMO === "true") { setMe({ lat: 23.7509, lng: 90.3935 }); setRadius(5); setLocState("demo"); }
+      else setLocState("denied");
+    };
+    if (!navigator.geolocation) return fail();
     setLocState("busy");
     navigator.geolocation.getCurrentPosition(
       (pos) => { setMe({ lat: pos.coords.latitude, lng: pos.coords.longitude }); setLocState(null); setRadius(5); },
-      () => setLocState("denied"),
+      fail,
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 },
     );
   }
@@ -55,6 +60,7 @@ export default function MarketCompare({ item, lang, t }) {
         )}
       </div>
       {locState === "denied" && <p className="muted">{t.locationDenied}</p>}
+      {locState === "demo" && <p className="muted">{t.demoLocation}</p>}
       {ref && <p className="muted">{t.cityAvg}: {priceText(ref, lang)} · {fmtDate(ref.date, lang)}</p>}
 
       {data.markets.length === 0 ? <p className="status">{t.noMarkets}</p> : (

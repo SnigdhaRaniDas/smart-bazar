@@ -8,20 +8,20 @@ const ItemDetail = lazy(() => import("./components/ItemDetail"));
 const CATEGORIES = ["", "vegetable", "fish", "other"];
 
 function useHashItem() {
-  // #/item/potato opens an item, so links can be shared and the back button works.
-  const read = () => (window.location.hash.match(/^#\/item\/([\w-]+)/) || [])[1] || null;
+  // #item-potato opens an item, so links can be shared and the back button works.
+  const read = () => (window.location.hash.match(/^#item-([\w-]+)/) || [])[1] || null;
   const [slug, setSlug] = useState(read);
   useEffect(() => {
     const on = () => setSlug(read());
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
-  const open = (s) => { window.location.hash = s ? `/item/${s}` : ""; };
+  const open = (s) => { window.location.hash = s ? `item-${s}` : ""; };
   return [slug, open];
 }
 
 export default function App() {
-  const [lang, setLang] = useState(() => localStorage.getItem("lang") || "bn");
+  const [lang, setLang] = useState(() => { try { return localStorage.getItem("lang") || "bn"; } catch { return "bn"; } });
   const [category, setCategory] = useState("");
   const [query, setQuery] = useState("");
   const [rows, setRows] = useState(null);
@@ -29,7 +29,7 @@ export default function App() {
   const [slug, openItem] = useHashItem();
   const t = TEXT[lang];
 
-  useEffect(() => { localStorage.setItem("lang", lang); document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => { try { localStorage.setItem("lang", lang); } catch { /* storage blocked */ } document.documentElement.lang = lang; }, [lang]);
 
   useEffect(() => {
     let live = true;
@@ -47,6 +47,7 @@ export default function App() {
 
   return (
     <div className="app">
+      {import.meta.env.VITE_DEMO === "true" && <p className="demo-banner">{t.demoBanner}</p>}
       <header>
         <div>
           <h1>{t.title}</h1>
@@ -72,7 +73,7 @@ export default function App() {
             ))}
           </nav>
           {lastDate && <p className="updated">{t.updated}: {fmtDate(lastDate, lang)}</p>}
-          {hasSample && <p className="sample-note"><strong>{t.sample}.</strong> {t.sampleNote}</p>}
+          {hasSample && import.meta.env.VITE_DEMO !== "true" && <p className="sample-note"><strong>{t.sample}.</strong> {t.sampleNote}</p>}
           {error ? <p className="status">{t.error}</p>
             : !rows ? <p className="status">{t.loading}</p>
             : rows.length === 0 ? <p className="status">{t.empty}</p>

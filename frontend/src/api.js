@@ -9,12 +9,16 @@ async function get(path, params = {}) {
 
 // A random id kept on this device, so the server can limit spam without accounts.
 function clientId() {
-  let id = localStorage.getItem("clientId");
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem("clientId", id);
+  try {
+    let id = localStorage.getItem("clientId");
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem("clientId", id);
+    }
+    return id;
+  } catch {
+    return crypto.randomUUID();
   }
-  return id;
 }
 
 async function post(path, body) {
@@ -28,7 +32,7 @@ async function post(path, body) {
   return data;
 }
 
-export const api = {
+const realApi = {
   latest: (params) => get("/prices/latest", params),
   history: (slug, params) => get(`/items/${slug}/history`, params),
   markets: () => get("/markets"),
@@ -36,3 +40,8 @@ export const api = {
   compare: (slug, params) => get(`/compare/${slug}`, params),
   report: (body) => post("/reports", body),
 };
+
+// The demo build swaps in an in-browser fake API with sample data.
+export const api = import.meta.env.VITE_DEMO === "true"
+  ? (await import("./demo/demoApi.js")).demoApi
+  : realApi;

@@ -16,6 +16,9 @@ export const TEXT = {
     locationDenied: "অবস্থান পাওয়া যায়নি। দাম অনুযায়ী সাজানো হলো।", within: "এর মধ্যে", anyDistance: "যেকোনো দূরত্ব",
     km: "কিমি", cheapest: "সবচেয়ে সস্তা", cityAvg: "ঢাকার গড় দাম", reports: "জন জানিয়েছেন", noMarkets: "এই এলাকায় এখনো দাম নেই।",
     directions: "পথ দেখুন", report: "আপনার বাজারের দাম জানান", reportHelp: "আজ বাজারে যে দাম দেখলেন, তা লিখুন। এতে সবাই উপকৃত হবে।",
+    demoLocation: "ডেমো: আপনার অবস্থান কারওয়ান বাজার ধরা হয়েছে।",
+    demoMap: "প্রিভিউতে মানচিত্রের ছবি দেখা যায় না; আসল অ্যাপে রাস্তা ও এলাকা দেখাবে।",
+    demoBanner: "ডিজাইন প্রিভিউ: সব দাম নমুনা, আসল নয়।",
     market: "বাজার", price: "দাম (৳)", send: "পাঠান", sending: "পাঠানো হচ্ছে…", thanks: "ধন্যবাদ! আপনার দাম যোগ হয়েছে।",
   },
   en: {
@@ -34,6 +37,9 @@ export const TEXT = {
     locationDenied: "Couldn't get your location. Sorted by price instead.", within: "within", anyDistance: "Any distance",
     km: "km", cheapest: "Cheapest", cityAvg: "Dhaka average", reports: "reports", noMarkets: "No prices in this area yet.",
     directions: "Directions", report: "Report a price", reportHelp: "Saw a price at the bazar today? Share it to help everyone.",
+    demoLocation: "Demo: your location is set to Karwan Bazar.",
+    demoMap: "The preview can't load map images; the real app shows streets and areas here.",
+    demoBanner: "Design preview: all prices are sample data, not real.",
     market: "Market", price: "Price (৳)", send: "Send", sending: "Sending…", thanks: "Thanks! Your price was added.",
   },
 };

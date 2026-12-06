@@ -64,3 +64,4 @@ footer { margin-top: auto; padding-top: 24px; color: var(--muted); font-size: .8
 .report button { background: var(--green); color: #fff; border: none; border-radius: 10px; padding: 10px; font-weight: 600; }
 .report button:disabled { opacity: .6; }
 .report .ok { color: var(--green); } .report .err { color: var(--up); }
+.demo-banner { margin: -16px -16px 12px; padding: 8px 16px; background: #fff7e0; border-bottom: 1px solid #f1d78a; font-size: .85rem; text-align: center; }

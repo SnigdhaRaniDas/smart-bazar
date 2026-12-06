@@ -1,0 +1,333 @@
+{
+ "items": [
+  {
+   "slug": "potato",
+   "name_en": "Potato",
+   "name_bn": "আলু",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "onion-local",
+   "name_en": "Onion (local)",
+   "name_bn": "পেঁয়াজ (দেশী)",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "onion-imported",
+   "name_en": "Onion (imported)",
+   "name_bn": "পেঁয়াজ (আমদানি)",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "garlic-local",
+   "name_en": "Garlic (local)",
+   "name_bn": "রসুন (দেশী)",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "ginger",
+   "name_en": "Ginger",
+   "name_bn": "আদা",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "green-chili",
+   "name_en": "Green chili",
+   "name_bn": "কাঁচা মরিচ",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "tomato",
+   "name_en": "Tomato",
+   "name_bn": "টমেটো",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "brinjal",
+   "name_en": "Brinjal",
+   "name_bn": "বেগুন",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "pointed-gourd",
+   "name_en": "Pointed gourd",
+   "name_bn": "পটল",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "cucumber",
+   "name_en": "Cucumber",
+   "name_bn": "শসা",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "bitter-gourd",
+   "name_en": "Bitter gourd",
+   "name_bn": "করলা",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "cauliflower",
+   "name_en": "Cauliflower",
+   "name_bn": "ফুলকপি",
+   "category": "vegetable",
+   "unit": "piece"
+  },
+  {
+   "slug": "cabbage",
+   "name_en": "Cabbage",
+   "name_bn": "বাঁধাকপি",
+   "category": "vegetable",
+   "unit": "piece"
+  },
+  {
+   "slug": "pumpkin",
+   "name_en": "Pumpkin",
+   "name_bn": "মিষ্টি কুমড়া",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "bottle-gourd",
+   "name_en": "Bottle gourd",
+   "name_bn": "লাউ",
+   "category": "vegetable",
+   "unit": "piece"
+  },
+  {
+   "slug": "carrot",
+   "name_en": "Carrot",
+   "name_bn": "গাজর",
+   "category": "vegetable",
+   "unit": "kg"
+  },
+  {
+   "slug": "hilsa",
+   "name_en": "Hilsa (ilish)",
+   "name_bn": "ইলিশ",
+   "category": "fish",
+   "unit": "kg"
+  },
+  {
+   "slug": "rui",
+   "name_en": "Rui",
+   "name_bn": "রুই",
+   "category": "fish",
+   "unit": "kg"
+  },
+  {
+   "slug": "katla",
+   "name_en": "Katla",
+   "name_bn": "কাতলা",
+   "category": "fish",
+   "unit": "kg"
+  },
+  {
+   "slug": "pangas",
+   "name_en": "Pangas",
+   "name_bn": "পাঙ্গাস",
+   "category": "fish",
+   "unit": "kg"
+  },
+  {
+   "slug": "tilapia",
+   "name_en": "Tilapia",
+   "name_bn": "তেলাপিয়া",
+   "category": "fish",
+   "unit": "kg"
+  },
+  {
+   "slug": "shrimp-golda",
+   "name_en": "Shrimp (golda)",
+   "name_bn": "গলদা চিংড়ি",
+   "category": "fish",
+   "unit": "kg"
+  },
+  {
+   "slug": "rice-coarse",
+   "name_en": "Rice (coarse)",
+   "name_bn": "চাল (মোটা)",
+   "category": "other",
+   "unit": "kg"
+  },
+  {
+   "slug": "lentil-coarse",
+   "name_en": "Lentil (coarse)",
+   "name_bn": "মশুর ডাল (বড় দানা)",
+   "category": "other",
+   "unit": "kg"
+  },
+  {
+   "slug": "egg-farm",
+   "name_en": "Egg (farm, 4 pcs)",
+   "name_bn": "ডিম (ফার্ম)",
+   "category": "other",
+   "unit": "hali"
+  },
+  {
+   "slug": "chicken-broiler",
+   "name_en": "Chicken (broiler)",
+   "name_bn": "মুরগী (ব্রয়লার)",
+   "category": "other",
+   "unit": "kg"
+  }
+ ],
+ "markets": [
+  {
+   "slug": "tcb-dhaka",
+   "name": "Dhaka city average (TCB)",
+   "city": "Dhaka",
+   "area": null,
+   "lat": 23.8103,
+   "lng": 90.4125,
+   "kind": "average"
+  },
+  {
+   "slug": "karwan-bazar",
+   "name": "Karwan Bazar",
+   "city": "Dhaka",
+   "area": "Tejgaon",
+   "lat": 23.7509,
+   "lng": 90.3935,
+   "kind": "market"
+  },
+  {
+   "slug": "mohammadpur-krishi",
+   "name": "Mohammadpur Krishi Market",
+   "city": "Dhaka",
+   "area": "Mohammadpur",
+   "lat": 23.7664,
+   "lng": 90.3575,
+   "kind": "market"
+  },
+  {
+   "slug": "hatirpool",
+   "name": "Hatirpool Bazar",
+   "city": "Dhaka",
+   "area": "Hatirpool",
+   "lat": 23.74,
+   "lng": 90.392,
+   "kind": "market"
+  },
+  {
+   "slug": "new-market-kitchen",
+   "name": "New Market Kitchen Market",
+   "city": "Dhaka",
+   "area": "New Market",
+   "lat": 23.733,
+   "lng": 90.384,
+   "kind": "market"
+  },
+  {
+   "slug": "shantinagar",
+   "name": "Shantinagar Bazar",
+   "city": "Dhaka",
+   "area": "Shantinagar",
+   "lat": 23.739,
+   "lng": 90.414,
+   "kind": "market"
+  },
+  {
+   "slug": "malibagh",
+   "name": "Malibagh Bazar",
+   "city": "Dhaka",
+   "area": "Malibagh",
+   "lat": 23.748,
+   "lng": 90.415,
+   "kind": "market"
+  },
+  {
+   "slug": "rampura",
+   "name": "Rampura Bazar",
+   "city": "Dhaka",
+   "area": "Rampura",
+   "lat": 23.762,
+   "lng": 90.421,
+   "kind": "market"
+  },
+  {
+   "slug": "gulshan-1-kitchen",
+   "name": "Gulshan-1 Kitchen Market",
+   "city": "Dhaka",
+   "area": "Gulshan",
+   "lat": 23.78,
+   "lng": 90.416,
+   "kind": "market"
+  },
+  {
+   "slug": "mirpur-1",
+   "name": "Mirpur-1 Kacha Bazar",
+   "city": "Dhaka",
+   "area": "Mirpur",
+   "lat": 23.798,
+   "lng": 90.353,
+   "kind": "market"
+  },
+  {
+   "slug": "mirpur-11",
+   "name": "Mirpur-11 Bazar",
+   "city": "Dhaka",
+   "area": "Mirpur",
+   "lat": 23.819,
+   "lng": 90.365,
+   "kind": "market"
+  },
+  {
+   "slug": "uttara-rajlakshmi",
+   "name": "Uttara Rajlakshmi Kitchen Market",
+   "city": "Dhaka",
+   "area": "Uttara",
+   "lat": 23.864,
+   "lng": 90.4,
+   "kind": "market"
+  },
+  {
+   "slug": "jatrabari",
+   "name": "Jatrabari Kacha Bazar",
+   "city": "Dhaka",
+   "area": "Jatrabari",
+   "lat": 23.71,
+   "lng": 90.434,
+   "kind": "market"
+  }
+ ],
+ "base": {
+  "potato": 55,
+  "onion-local": 90,
+  "onion-imported": 75,
+  "garlic-local": 200,
+  "ginger": 220,
+  "green-chili": 120,
+  "tomato": 80,
+  "brinjal": 70,
+  "pointed-gourd": 60,
+  "cucumber": 50,
+  "bitter-gourd": 80,
+  "cauliflower": 45,
+  "cabbage": 40,
+  "pumpkin": 40,
+  "bottle-gourd": 60,
+  "carrot": 70,
+  "hilsa": 1400,
+  "rui": 380,
+  "katla": 400,
+  "pangas": 190,
+  "tilapia": 220,
+  "shrimp-golda": 900,
+  "rice-coarse": 55,
+  "lentil-coarse": 110,
+  "egg-farm": 50,
+  "chicken-broiler": 190
+ }
+}
