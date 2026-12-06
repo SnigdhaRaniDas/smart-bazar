@@ -1,0 +1,5 @@
+# Only needed for the free, self-hosted photo recognizer (VISION_BACKEND=clip) and for training.
+# Large download (PyTorch). For a CPU-only server, install torch from https://download.pytorch.org/whl/cpu first.
+-r requirements.txt
+torch>=2.3
+open_clip_torch>=2.24

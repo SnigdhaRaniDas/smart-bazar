@@ -21,6 +21,15 @@ function clientId() {
   }
 }
 
+async function upload(path, fields) {
+  const form = new FormData();
+  for (const [k, v] of Object.entries(fields)) form.append(k, v);
+  const res = await fetch(`${BASE}/api${path}`, { method: "POST", headers: { "X-Client-Id": clientId() }, body: form });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : `${res.status} ${res.statusText}`);
+  return data;
+}
+
 async function post(path, body) {
   const res = await fetch(`${BASE}/api${path}`, {
     method: "POST",
@@ -39,6 +48,8 @@ const realApi = {
   nearby: (params) => get("/markets/nearby", params),
   compare: (slug, params) => get(`/compare/${slug}`, params),
   report: (body) => post("/reports", body),
+  recognize: (photo) => upload("/recognize", { photo }),
+  photoFeedback: (photo, item) => upload("/recognize/feedback", { photo, item }),
 };
 
 // The demo build swaps in an in-browser fake API with sample data.

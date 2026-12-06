@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { api } from "./api";
 import { TEXT, fmtDate } from "./i18n";
 import PriceCard from "./components/PriceCard";
+import PhotoSearch from "./components/PhotoSearch";
 // The chart library is large, so the detail page loads only when opened.
 const ItemDetail = lazy(() => import("./components/ItemDetail"));
 
@@ -64,6 +65,7 @@ export default function App() {
         </Suspense>
       ) : (
         <main>
+          <PhotoSearch lang={lang} t={t} onOpen={openItem} />
           <input className="search" type="search" placeholder={t.search} value={query} onChange={(e) => setQuery(e.target.value)} />
           <nav className="tabs">
             {CATEGORIES.map((c) => (

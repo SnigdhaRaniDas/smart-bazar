@@ -65,3 +65,20 @@ footer { margin-top: auto; padding-top: 24px; color: var(--muted); font-size: .8
 .report button:disabled { opacity: .6; }
 .report .ok { color: var(--green); } .report .err { color: var(--up); }
 .demo-banner { margin: -16px -16px 12px; padding: 8px 16px; background: #fff7e0; border-bottom: 1px solid #f1d78a; font-size: .85rem; text-align: center; }
+.photo { margin-bottom: 12px; }
+.photo-btn { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; padding: 14px; border-radius: 14px; border: none; background: var(--green); color: #fff; }
+.photo-btn small { display: block; opacity: .85; font-size: .85rem; }
+.photo-result { margin-top: 10px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.photo-result img { width: 120px; height: 120px; object-fit: cover; border-radius: 10px; }
+.photo-body { display: grid; gap: 8px; align-content: start; }
+.photo-body p { margin: 0; }
+.guesses { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.guesses button { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.guesses .price-sm { margin-left: auto; }
+.guesses li.best button { border-color: var(--green); background: var(--green-soft); }
+.feedback { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .9rem; }
+.feedback button, .feedback select { font: inherit; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--green); background: #fff; color: var(--green); }
+.feedback small { flex-basis: 100%; }
+.photo .ok { color: var(--green); } .photo .err { color: var(--up); }
+.link { justify-self: start; border: none; background: none; color: var(--muted); padding: 0; text-decoration: underline; }
+@media (max-width: 480px) { .photo-result { grid-template-columns: 80px minmax(0, 1fr); } .photo-result img { width: 80px; height: 80px; } }

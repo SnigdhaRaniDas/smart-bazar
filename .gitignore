@@ -7,3 +7,5 @@ __pycache__/
 .env
 .pytest_cache/
 dist-demo/
+data/
+models/

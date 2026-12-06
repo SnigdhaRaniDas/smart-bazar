@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .catalog import seed_catalog
 from .config import CORS_ORIGINS
 from .db import SessionLocal, init_db
-from .routers import markets, prices
+from .routers import markets, prices, vision
 
 
 @asynccontextmanager
@@ -21,6 +21,7 @@ app = FastAPI(title="Smart Bazar API", version="0.1.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["GET", "POST"], allow_headers=["*"])
 app.include_router(prices.router)
 app.include_router(markets.router)
+app.include_router(vision.router)
 
 
 @app.get("/api/health")

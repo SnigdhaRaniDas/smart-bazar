@@ -4,7 +4,7 @@ An app that helps shoppers in Bangladesh check today's prices for vegetables, fi
 daily staples, see how prices have moved, and (in later steps) compare nearby markets,
 recognise items from a photo, and get suggestions.
 
-**Status: Steps 1 and 2 of 4 done (price tracking, nearby market comparison).**
+**Status: Steps 1 to 3 of 4 done (price tracking, nearby market comparison, photo recognition).**
 
 | Part | Tech | Folder |
 |---|---|---|
@@ -64,6 +64,8 @@ price lists.
 | `GET /api/meta` | Last update date per data source |
 | `GET /api/markets/nearby?lat=23.75&lng=90.39` | Physical markets, nearest first |
 | `GET /api/compare/{slug}?lat=&lng=&radius_km=5` | One item's price in each market, cheapest first, plus the city average |
+| `POST /api/recognize` | Upload `photo` (multipart). Up to 3 guesses with confidence and today's price. The photo is not stored |
+| `POST /api/recognize/feedback` | `photo` + `item`: the shopper confirms or corrects the item and agrees to share the photo for training |
 | `POST /api/reports` | A shopper reports a price. Body `{"item","market","price"}`, header `X-Client-Id` (random per-device id the app creates) |
 
 Interactive docs: `http://localhost:8000/docs`.
@@ -82,6 +84,27 @@ Market locations are in `backend/app/catalog.py`. **They are approximate and sho
 checked on a map before launch.** The map uses OpenStreetMap tiles; switch to a paid tile
 provider if traffic grows.
 
+## Photo recognition
+
+Two recognizers, chosen with `VISION_BACKEND` (default `auto`):
+
+| Backend | Setup | Cost | Notes |
+|---|---|---|---|
+| `claude` | `ANTHROPIC_API_KEY=...` (or `ant auth login`) | Paid per photo (roughly under 1 US cent each with `claude-opus-5-5`; change with `VISION_MODEL`) | Best accuracy with no training data. Photos are shrunk to 1024 px first |
+| `clip` | `pip install -r requirements-vision.txt` (PyTorch, large) | Free, runs on your server | Zero-shot at first; gets better after training on real photos |
+
+`auto` uses Claude when an API key is set, otherwise CLIP if PyTorch is installed, otherwise
+the endpoint answers 503 and the app shows a message.
+
+**Getting better over time:** when a shopper taps "Yes, correct" or picks the right item, the
+photo is saved under `backend/data/photos/<item>/`. Once you have about 20+ photos per item,
+run `python -m app.vision.train`: it trains a classifier on top of CLIP, prints its accuracy on
+held-back photos and saves `backend/models/probe.pt`, which the CLIP backend then uses. You can
+also add your own photos to those folders. Keep `data/` out of git (it is in `.gitignore`).
+
+**Not yet measured:** accuracy on real Bangladeshi market photos. Before launch, collect a small
+test set (e.g. 20 photos per item) and compare both backends on it.
+
 ## Known limits
 
 * The TCB PDF reader was tested on PDFs we built to match TCB's table layout, not yet on a
@@ -98,5 +121,5 @@ provider if traffic grows.
 
 1. Foundation and price tracking (done)
 2. Nearby market comparison: markets on a map, cheapest nearby, user price reports (done)
-3. Photo recognition for fish and vegetables
+3. Photo recognition for fish and vegetables (done)
 4. Recommendations, Bangla/English content, and public launch
