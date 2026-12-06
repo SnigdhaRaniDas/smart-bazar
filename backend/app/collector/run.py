@@ -52,7 +52,8 @@ def main(argv=None) -> int:
             for s in skipped:
                 print("  skipped", s)
         elif args.cmd == "sample":
-            print(f"Generated {sample.generate(db, days=args.days)} sample prices")
+            n = sample.generate(db, days=args.days) + sample.generate_markets(db)
+            print(f"Generated {n} sample prices")
         elif args.cmd == "clear-sample":
             res = db.execute(delete(PriceRecord).where(PriceRecord.source == "sample"))
             db.commit()

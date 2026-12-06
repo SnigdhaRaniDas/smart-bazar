@@ -46,3 +46,21 @@ footer { margin-top: auto; padding-top: 24px; color: var(--muted); font-size: .8
   .card { padding: 10px; } .price { font-size: 1.15rem; }
   h1 { font-size: 1.3rem; }
 }
+.muted { color: var(--muted); font-size: .85rem; }
+.compare { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 8px; }
+.compare-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.locate { border: 1px solid var(--green); background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 8px 14px; }
+.map { height: 260px; width: 100%; border-radius: 12px; margin: 12px 0; z-index: 0; background: #eef2ef; }
+.market-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.market-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.market-list li.cheapest { border-color: var(--green); background: var(--green-soft); }
+.market-list .right { text-align: right; white-space: nowrap; }
+.price-sm { font-weight: 700; font-size: 1.1rem; }
+.badge { background: var(--green); color: #fff; font-size: .7rem; padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
+.report { margin-top: 20px; padding: 14px; border: 1px dashed var(--green); border-radius: 12px; display: grid; gap: 10px; }
+.report h3, .report p { margin: 0; }
+.report label { display: grid; gap: 4px; font-size: .9rem; }
+.report select, .report input { padding: 10px; font: inherit; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.report button { background: var(--green); color: #fff; border: none; border-radius: 10px; padding: 10px; font-weight: 600; }
+.report button:disabled { opacity: .6; }
+.report .ok { color: var(--green); } .report .err { color: var(--up); }

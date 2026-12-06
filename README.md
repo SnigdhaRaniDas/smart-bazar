@@ -4,7 +4,7 @@ An app that helps shoppers in Bangladesh check today's prices for vegetables, fi
 daily staples, see how prices have moved, and (in later steps) compare nearby markets,
 recognise items from a photo, and get suggestions.
 
-**Status: Step 1 of 4, foundation and price tracking.**
+**Status: Steps 1 and 2 of 4 done (price tracking, nearby market comparison).**
 
 | Part | Tech | Folder |
 |---|---|---|
@@ -57,8 +57,25 @@ price lists.
 | `GET /api/items/{slug}/history?days=90` | Daily price history for one item |
 | `GET /api/items`, `GET /api/markets` | The item catalogue and market list |
 | `GET /api/meta` | Last update date per data source |
+| `GET /api/markets/nearby?lat=23.75&lng=90.39` | Physical markets, nearest first |
+| `GET /api/compare/{slug}?lat=&lng=&radius_km=5` | One item's price in each market, cheapest first, plus the city average |
+| `POST /api/reports` | A shopper reports a price. Body `{"item","market","price"}`, header `X-Client-Id` (random per-device id the app creates) |
 
 Interactive docs: `http://localhost:8000/docs`.
+
+## Market comparison and user reports
+
+Each market's price comes from whichever is newer: official/imported data for that market
+(TCB, CSV) or the last 3 days of user reports. With 4 or more reports, the app shows the
+middle half of reported prices, so one wrong report can't skew it.
+
+Reports are checked before they are saved: the market must be a real market, the price
+must be within 0.3x to 3x the city average, each device can send 50 reports a day, and a
+second report for the same item, market and day replaces the first.
+
+Market locations are in `backend/app/catalog.py`. **They are approximate and should be
+checked on a map before launch.** The map uses OpenStreetMap tiles; switch to a paid tile
+provider if traffic grows.
 
 ## Known limits
 
@@ -66,12 +83,15 @@ Interactive docs: `http://localhost:8000/docs`.
   live TCB file (the TCB site couldn't be reached from the build machine). If TCB changes
   its layout or uses a non-Unicode Bangla font, `parse_rows` in
   `backend/app/collector/tcb.py` may need adjusting. Try `tcb-pdf` on a downloaded file first.
-* TCB covers Dhaka and mostly staples; many vegetables and fish may be missing. Step 2 adds
-  more markets and user price reports.
+* TCB covers Dhaka and mostly staples; many vegetables and fish may be missing. User reports
+  and CSV imports per market fill the gap.
+* There are no database migrations yet. After pulling changes that alter tables, delete
+  `backend/smartbazar.db` and reload data. Add Alembic before the first real deployment.
+* Only Dhaka markets are listed so far.
 
 ## Roadmap
 
-1. **Foundation and price tracking** (this step)
-2. Nearby market comparison: markets on a map, cheapest nearby, user price reports
+1. Foundation and price tracking (done)
+2. Nearby market comparison: markets on a map, cheapest nearby, user price reports (done)
 3. Photo recognition for fish and vegetables
 4. Recommendations, Bangla/English content, and public launch

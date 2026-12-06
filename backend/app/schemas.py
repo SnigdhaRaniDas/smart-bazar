@@ -1,6 +1,6 @@
 from datetime import date
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ItemOut(BaseModel):
@@ -17,6 +17,7 @@ class MarketOut(BaseModel):
     slug: str
     name: str
     city: str
+    kind: str
     area: str | None
     lat: float | None
     lng: float | None
@@ -43,3 +44,34 @@ class ItemHistory(BaseModel):
     item: ItemOut
     market: MarketOut
     points: list[HistoryPoint]
+
+
+class MarketNearby(MarketOut):
+    distance_km: float | None
+
+
+class ReportIn(BaseModel):
+    item: str  # item slug
+    market: str  # market slug
+    price: float = Field(gt=0, lt=100_000)
+
+
+class ReportOut(BaseModel):
+    ok: bool
+    message: str
+
+
+class MarketPrice(BaseModel):
+    market: MarketNearby
+    price_min: float
+    price_max: float
+    date: date
+    source: str  # tcb | csv | user
+    reports: int  # number of user reports behind the price (0 for official data)
+    cheapest: bool = False
+
+
+class Comparison(BaseModel):
+    item: ItemOut
+    reference: MarketPrice | None  # city average, for context
+    markets: list[MarketPrice]

@@ -35,3 +35,24 @@ def generate(db, days: int = 120, market_slug: str = "tcb-dhaka", seed: int = 42
             prices.append(ParsedPrice(slug, round(mid - spread), round(mid + spread)))
         total += save_prices(db, prices, day, market_slug, "sample")
     return total
+
+
+def generate_markets(db, days: int = 14, seed: int = 7) -> int:
+    """Sample prices for each physical market: the city price times a market-specific factor."""
+    from sqlalchemy import select
+
+    from ..models import Market
+
+    rng = random.Random(seed)
+    today = date.today()
+    total = 0
+    for market in db.scalars(select(Market).where(Market.kind == "market")):
+        factor = {slug: rng.uniform(0.85, 1.15) for slug in BASE}
+        for back in range(days, -1, -1):
+            day = today - timedelta(days=back)
+            prices = []
+            for slug, base in BASE.items():
+                mid = base * factor[slug] * rng.uniform(0.97, 1.03)
+                prices.append(ParsedPrice(slug, round(mid * 0.95), round(mid * 1.05)))
+            total += save_prices(db, prices, day, market.slug, "sample")
+    return total

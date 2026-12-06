@@ -34,11 +34,23 @@ ITEMS = [
     ("chicken-broiler", "Chicken (broiler)", "মুরগী (ব্রয়লার)", "other", "kg", ["মুরগী (ব্রয়লার)", "মুরগি (ব্রয়লার)", "ব্রয়লার মুরগী", "broiler"]),
 ]
 
+# Coordinates are approximate (to the nearest ~100 m) and should be checked on a map
+# before launch. Users can still compare prices without location.
 MARKETS = [
-    # slug, name, city, area, lat, lng
-    ("tcb-dhaka", "Dhaka city average (TCB)", "Dhaka", None, 23.8103, 90.4125),
-    ("karwan-bazar", "Karwan Bazar", "Dhaka", "Tejgaon", 23.7509, 90.3935),
-    ("mohammadpur-krishi", "Mohammadpur Krishi Market", "Dhaka", "Mohammadpur", 23.7664, 90.3575),
+    # slug, name, city, area, lat, lng, kind
+    ("tcb-dhaka", "Dhaka city average (TCB)", "Dhaka", None, 23.8103, 90.4125, "average"),
+    ("karwan-bazar", "Karwan Bazar", "Dhaka", "Tejgaon", 23.7509, 90.3935, "market"),
+    ("mohammadpur-krishi", "Mohammadpur Krishi Market", "Dhaka", "Mohammadpur", 23.7664, 90.3575, "market"),
+    ("hatirpool", "Hatirpool Bazar", "Dhaka", "Hatirpool", 23.7400, 90.3920, "market"),
+    ("new-market-kitchen", "New Market Kitchen Market", "Dhaka", "New Market", 23.7330, 90.3840, "market"),
+    ("shantinagar", "Shantinagar Bazar", "Dhaka", "Shantinagar", 23.7390, 90.4140, "market"),
+    ("malibagh", "Malibagh Bazar", "Dhaka", "Malibagh", 23.7480, 90.4150, "market"),
+    ("rampura", "Rampura Bazar", "Dhaka", "Rampura", 23.7620, 90.4210, "market"),
+    ("gulshan-1-kitchen", "Gulshan-1 Kitchen Market", "Dhaka", "Gulshan", 23.7800, 90.4160, "market"),
+    ("mirpur-1", "Mirpur-1 Kacha Bazar", "Dhaka", "Mirpur", 23.7980, 90.3530, "market"),
+    ("mirpur-11", "Mirpur-11 Bazar", "Dhaka", "Mirpur", 23.8190, 90.3650, "market"),
+    ("uttara-rajlakshmi", "Uttara Rajlakshmi Kitchen Market", "Dhaka", "Uttara", 23.8640, 90.4000, "market"),
+    ("jatrabari", "Jatrabari Kacha Bazar", "Dhaka", "Jatrabari", 23.7100, 90.4340, "market"),
 ]
 
 
@@ -77,7 +89,7 @@ def seed_catalog(db) -> None:
         if slug not in existing:
             db.add(Item(slug=slug, name_en=en, name_bn=bn, category=cat, unit=unit))
     existing_m = {s for (s,) in db.query(Market.slug).all()}
-    for slug, name, city, area, lat, lng in MARKETS:
+    for slug, name, city, area, lat, lng, kind in MARKETS:
         if slug not in existing_m:
-            db.add(Market(slug=slug, name=name, city=city, area=area, lat=lat, lng=lng))
+            db.add(Market(slug=slug, name=name, city=city, area=area, lat=lat, lng=lng, kind=kind))
     db.commit()

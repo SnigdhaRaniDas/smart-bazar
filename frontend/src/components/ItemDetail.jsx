@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Area, ComposedChart, CartesianGrid, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "../api";
 import { fmtDate, num } from "../i18n";
+import MarketCompare from "./MarketCompare";
 
 const RANGES = [30, 90, 365];
 
@@ -67,6 +68,7 @@ export default function ItemDetail({ slug, lang, t, onBack }) {
       ) : (
         <p className="status">{t.empty}</p>
       )}
+      <MarketCompare item={item} lang={lang} t={t} />
     </section>
   );
 }
