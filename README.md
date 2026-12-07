@@ -4,7 +4,7 @@ An app that helps shoppers in Bangladesh check today's prices for vegetables, fi
 daily staples, see how prices have moved, and (in later steps) compare nearby markets,
 recognise items from a photo, and get suggestions.
 
-**Status: Steps 1 to 3 of 4 done (price tracking, nearby market comparison, photo recognition).**
+**Status: all 4 steps built (price tracking, nearby market comparison, photo recognition, recommendations). Not deployed yet: see [DEPLOY.md](DEPLOY.md).**
 
 | Part | Tech | Folder |
 |---|---|---|
@@ -61,6 +61,8 @@ price lists.
 | `GET /api/prices/latest?category=vegetable&q=আলু` | Latest price for each item, with 1-week and 1-month change |
 | `GET /api/items/{slug}/history?days=90` | Daily price history for one item |
 | `GET /api/items`, `GET /api/markets` | The item catalogue and market list |
+| `GET /api/recommendations` | This week's good buys (5%+ below the 30-day average), prices rising 10%+ in a week, and items in season |
+| `GET /api/items/{slug}/tips` | Buying and storage tips (Bangla + English), season months, notes such as the hilsa fishing ban |
 | `GET /api/meta` | Last update date per data source |
 | `GET /api/markets/nearby?lat=23.75&lng=90.39` | Physical markets, nearest first |
 | `GET /api/compare/{slug}?lat=&lng=&radius_km=5` | One item's price in each market, cheapest first, plus the city average |
@@ -132,8 +134,11 @@ test set (e.g. 20 photos per item) and compare both backends on it.
   `backend/app/collector/tcb.py` may need adjusting. Try `tcb-pdf` on a downloaded file first.
 * TCB covers Dhaka and mostly staples; many vegetables and fish may be missing. User reports
   and CSV imports per market fill the gap.
-* There are no database migrations yet. After pulling changes that alter tables, delete
-  `backend/smartbazar.db` and reload data. Add Alembic before the first real deployment.
+* Database changes are managed with Alembic (`backend/migrations/`); they run automatically
+  when the app starts. After changing `models.py`, run `alembic revision --autogenerate -m "..."`
+  in `backend/`. A local `smartbazar.db` made before migrations existed should be deleted once.
+* Seasons and tips in `backend/app/knowledge.py` are general guidance and need checking by
+  someone who knows the local bazar.
 * Only Dhaka markets are listed so far.
 
 ## Roadmap
@@ -141,4 +146,4 @@ test set (e.g. 20 photos per item) and compare both backends on it.
 1. Foundation and price tracking (done)
 2. Nearby market comparison: markets on a map, cheapest nearby, user price reports (done)
 3. Photo recognition for fish and vegetables (done)
-4. Recommendations, Bangla/English content, and public launch
+4. Recommendations, Bangla/English content (done) and public launch ([DEPLOY.md](DEPLOY.md))

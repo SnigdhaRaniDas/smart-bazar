@@ -21,6 +21,12 @@ def get_db():
 
 
 def init_db():
-    from . import models  # noqa: F401  (register tables)
+    """Bring the database schema up to date (runs Alembic migrations)."""
+    from alembic import command
+    from alembic.config import Config
 
-    Base.metadata.create_all(engine)
+    from .config import BASE_DIR
+
+    cfg = Config(str(BASE_DIR / "alembic.ini"))
+    cfg.set_main_option("script_location", str(BASE_DIR / "migrations"))
+    command.upgrade(cfg, "head")

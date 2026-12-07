@@ -3,6 +3,7 @@ import { Area, ComposedChart, CartesianGrid, Line, ResponsiveContainer, Tooltip,
 import { api } from "../api";
 import { fmtDate, num } from "../i18n";
 import MarketCompare from "./MarketCompare";
+import ItemTips from "./ItemTips";
 
 const RANGES = [30, 90, 365];
 
@@ -38,6 +39,7 @@ export default function ItemDetail({ slug, lang, t, onBack }) {
           ৳{num(last.price_min, lang)}–{num(last.price_max, lang)} <small>{t.perUnit[item.unit] || item.unit} · {fmtDate(last.date, lang)} · {t.source[last.source] || last.source}</small>
         </p>
       )}
+      <ItemTips slug={item.slug} lang={lang} t={t} />
       <div className="range-tabs" role="tablist">
         {RANGES.map((d) => (
           <button key={d} role="tab" aria-selected={d === days} className={d === days ? "active" : ""} onClick={() => setDays(d)}>

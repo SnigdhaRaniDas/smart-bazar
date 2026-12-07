@@ -82,3 +82,19 @@ footer { margin-top: auto; padding-top: 24px; color: var(--muted); font-size: .8
 .photo .ok { color: var(--green); } .photo .err { color: var(--up); }
 .link { justify-self: start; border: none; background: none; color: var(--muted); padding: 0; text-decoration: underline; }
 @media (max-width: 480px) { .photo-result { grid-template-columns: 80px minmax(0, 1fr); } .photo-result img { width: 80px; height: 80px; } }
+.recs { display: grid; gap: 14px; margin: 14px 0 4px; }
+.rec h2 { font-size: 1.05rem; margin: 0 0 8px; }
+.rec h2 small { color: var(--muted); font-weight: 400; font-size: .8rem; margin-left: 6px; }
+.rec-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory; }
+.rec-card { flex: 0 0 auto; min-width: 150px; scroll-snap-align: start; display: grid; gap: 2px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.rec-good .rec-card { border-color: #b7dcc6; background: var(--green-soft); }
+.rec-rising .rec-card { border-color: #f0c9c4; background: #fdf1ef; }
+.rec-card .badge { justify-self: start; }
+.tips { background: var(--green-soft); border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
+.tips h3 { margin: 0 0 6px; font-size: 1rem; }
+.tips p { margin: 0 0 6px; }
+.tips .note { color: #8a5a00; }
+.months { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: .78rem; }
+.months .m { padding: 2px 6px; border-radius: 6px; color: var(--muted); background: #fff; }
+.months .m.on { background: var(--green); color: #fff; }
+.months .m.now { outline: 2px solid var(--ink); outline-offset: 1px; }

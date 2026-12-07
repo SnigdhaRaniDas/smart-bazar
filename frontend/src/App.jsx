@@ -3,6 +3,7 @@ import { api } from "./api";
 import { TEXT, fmtDate } from "./i18n";
 import PriceCard from "./components/PriceCard";
 import PhotoSearch from "./components/PhotoSearch";
+import Recommendations from "./components/Recommendations";
 // The chart library is large, so the detail page loads only when opened.
 const ItemDetail = lazy(() => import("./components/ItemDetail"));
 
@@ -67,6 +68,7 @@ export default function App() {
         <main>
           <PhotoSearch lang={lang} t={t} onOpen={openItem} />
           <input className="search" type="search" placeholder={t.search} value={query} onChange={(e) => setQuery(e.target.value)} />
+          {!query.trim() && !category && <Recommendations lang={lang} t={t} onOpen={openItem} />}
           <nav className="tabs">
             {CATEGORIES.map((c) => (
               <button key={c || "all"} className={c === category ? "active" : ""} onClick={() => setCategory(c)}>

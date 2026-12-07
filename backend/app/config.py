@@ -12,3 +12,7 @@ CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5
 
 # TCB daily retail market price page (lists links to daily PDFs).
 TCB_PRICE_PAGE = os.getenv("TCB_PRICE_PAGE", "https://tcb.gov.bd/site/view/daily_rmp/-")
+
+# Built React app (frontend/dist). When set and present, the API also serves the web app,
+# so one container runs everything.
+STATIC_DIR = os.getenv("STATIC_DIR", "")

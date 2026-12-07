@@ -53,6 +53,21 @@ export const demoApi = {
     return wait({ item, market: catalog.markets[0], points: history[slug].slice(-(+p.days || 90) - 1) });
   },
   markets: () => wait(catalog.markets),
+  tips: (slug) => wait(catalog.tips[slug]),
+  recommendations: () => {
+    const month = today.getMonth() + 1;
+    const rows = catalog.items.map((item) => {
+      const s = history[item.slug], last = s[s.length - 1], month30 = s.slice(-30).map(mid);
+      const avg = month30.reduce((a, b) => a + b, 0) / month30.length;
+      return { item, ...last, below_avg_pct: Math.round(((avg - mid(last)) / avg) * 1000) / 10,
+        change_week_pct: pct(s, 7), in_season: catalog.tips[item.slug].season_months.includes(month) };
+    });
+    return wait({
+      good_buys: rows.filter((r) => r.below_avg_pct >= 5).sort((a, b) => b.below_avg_pct - a.below_avg_pct).slice(0, 6),
+      rising: rows.filter((r) => (r.change_week_pct ?? 0) >= 10).sort((a, b) => b.change_week_pct - a.change_week_pct).slice(0, 6),
+      in_season: rows.filter((r) => r.in_season).sort((a, b) => b.below_avg_pct - a.below_avg_pct).slice(0, 6),
+    });
+  },
   nearby: (p = {}) => wait(catalog.markets.filter((m) => m.kind === "market").map((m) => withDist(m, p))
     .sort((a, b) => (a.distance_km ?? 0) - (b.distance_km ?? 0))),
   compare: (slug, p = {}) => {

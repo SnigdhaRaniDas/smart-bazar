@@ -1,0 +1,39 @@
+# Production-style setup on one server: database, app, and the daily price collector.
+#   cp .env.example .env   # then edit the password
+#   docker compose up -d --build
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartbazar
+      POSTGRES_USER: smartbazar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartbazar"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: { context: ., args: { WITH_VISION: "1" } }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment: &env
+      DATABASE_URL: postgresql+psycopg://smartbazar:${POSTGRES_PASSWORD}@db/smartbazar
+      CORS_ORIGINS: ${PUBLIC_URL:-http://localhost:8000}
+      VISION_BACKEND: clip
+    volumes: [appdata:/app/data, models:/app/models]
+    ports: ["8000:8000"]
+
+  collector:
+    build: { context: ., args: { WITH_VISION: "0" } }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment: *env
+    command: ["python", "-m", "app.collector.daily"]
+
+volumes:
+  pgdata:
+  appdata:   # shoppers' confirmed photos (training data) and the CLIP weights cache
+  models:    # trained classifier (models/probe.pt)

@@ -329,5 +329,273 @@
   "lentil-coarse": 110,
   "egg-farm": 50,
   "chicken-broiler": 190
+ },
+ "tips": {
+  "potato": {
+   "tip_bn": "ঠান্ডা, অন্ধকার ও বাতাস চলাচল করে এমন জায়গায় রাখুন। পেঁয়াজের পাশে রাখবেন না, সবুজ অংশ কেটে ফেলুন।",
+   "tip_en": "Keep in a cool, dark, airy place, away from onions. Cut off any green parts.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "onion-local": {
+   "tip_bn": "শুকনো, বাতাস চলাচল করে এমন জায়গায় ঝুড়িতে রাখুন; ফ্রিজে নয়।",
+   "tip_en": "Store in a basket in a dry, airy place, not in the fridge.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "onion-imported": {
+   "tip_bn": "শুকনো, বাতাস চলাচল করে এমন জায়গায় রাখুন; দেশি পেঁয়াজের চেয়ে তাড়াতাড়ি ব্যবহার করুন।",
+   "tip_en": "Store somewhere dry and airy; use sooner than local onions.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": []
+  },
+  "garlic-local": {
+   "tip_bn": "পুরো কোয়া শুকনো জায়গায় রাখলে কয়েক মাস ভালো থাকে।",
+   "tip_en": "Whole bulbs keep for months in a dry place.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    3,
+    4,
+    5
+   ]
+  },
+  "ginger": {
+   "tip_bn": "খোসাসহ কাগজে মুড়ে ফ্রিজে রাখলে ৩ সপ্তাহ পর্যন্ত ভালো থাকে।",
+   "tip_en": "Wrapped in paper with the skin on, it keeps up to 3 weeks in the fridge.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    12,
+    1,
+    2
+   ]
+  },
+  "green-chili": {
+   "tip_bn": "বোঁটা ফেলে শুকনো পাত্রে ফ্রিজে রাখুন; এক সপ্তাহের বেশি ভালো থাকে।",
+   "tip_en": "Remove stems and keep dry in a container in the fridge; lasts over a week.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "tomato": {
+   "tip_bn": "পাকা টমেটো ফ্রিজে, কাঁচা টমেটো ঘরে রেখে পাকান।",
+   "tip_en": "Ripe tomatoes in the fridge; let unripe ones ripen at room temperature.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "brinjal": {
+   "tip_bn": "২-৩ দিনের মধ্যে রান্না করুন; চকচকে ও ভারী বেগুন বেছে নিন।",
+   "tip_en": "Cook within 2-3 days; choose shiny, heavy ones.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pointed-gourd": {
+   "tip_bn": "শক্ত ও সবুজ পটল বেছে নিন; ফ্রিজে ৪-৫ দিন ভালো থাকে।",
+   "tip_en": "Choose firm, green ones; keeps 4-5 days in the fridge.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "cucumber": {
+   "tip_bn": "ফ্রিজের সবজির ড্রয়ারে রাখুন; এক সপ্তাহের মধ্যে খান।",
+   "tip_en": "Keep in the fridge's vegetable drawer; eat within a week.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "bitter-gourd": {
+   "tip_bn": "হলুদ হওয়ার আগে রান্না করুন; ফ্রিজে ৩-৪ দিন ভালো থাকে।",
+   "tip_en": "Cook before it turns yellow; keeps 3-4 days in the fridge.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "cauliflower": {
+   "tip_bn": "সাদা ও আঁটসাঁট ফুলকপি বেছে নিন; কাগজে মুড়ে ফ্রিজে রাখুন।",
+   "tip_en": "Pick white, tight heads; wrap in paper in the fridge.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "cabbage": {
+   "tip_bn": "আস্ত বাঁধাকপি ফ্রিজে দুই সপ্তাহ পর্যন্ত ভালো থাকে।",
+   "tip_en": "A whole cabbage keeps up to two weeks in the fridge.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pumpkin": {
+   "tip_bn": "আস্ত কুমড়া ঘরে এক মাস ভালো থাকে; কাটা টুকরো ফ্রিজে রাখুন।",
+   "tip_en": "A whole pumpkin keeps a month at room temperature; refrigerate cut pieces.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "bottle-gourd": {
+   "tip_bn": "কচি ও হালকা লাউ বেছে নিন; ২-৩ দিনের মধ্যে রান্না করুন।",
+   "tip_en": "Choose young, light ones; cook within 2-3 days.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "carrot": {
+   "tip_bn": "পাতা কেটে ফ্রিজে রাখুন; দুই সপ্তাহ ভালো থাকে।",
+   "tip_en": "Cut off the leaves and refrigerate; keeps two weeks.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "hilsa": {
+   "tip_bn": "উজ্জ্বল রুপালি রং, লাল কানকো ও শক্ত শরীর দেখে কিনুন। কেটে লবণ-হলুদ মাখিয়ে ফ্রিজারে রাখুন।",
+   "tip_en": "Look for bright silver skin, red gills and firm flesh. Clean, rub with salt and turmeric, then freeze.",
+   "note_bn": "প্রজনন মৌসুমে (সাধারণত অক্টোবরে প্রায় ৩ সপ্তাহ) ইলিশ ধরা ও বিক্রি নিষিদ্ধ থাকে। জাটকা (ছোট ইলিশ) কিনবেন না।",
+   "note_en": "Catching and selling hilsa is banned for about 3 weeks in the breeding season (usually October). Don't buy jatka (baby hilsa).",
+   "season_months": [
+    8,
+    9,
+    10
+   ]
+  },
+  "rui": {
+   "tip_bn": "চোখ পরিষ্কার ও কানকো লাল কিনা দেখুন। কেটে ধুয়ে ফ্রিজারে রাখলে এক মাস ভালো থাকে।",
+   "tip_en": "Check for clear eyes and red gills. Cleaned and frozen, it keeps a month.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": []
+  },
+  "katla": {
+   "tip_bn": "চোখ পরিষ্কার ও কানকো লাল কিনা দেখুন। মাথা আলাদা করে ফ্রিজারে রাখুন।",
+   "tip_en": "Check for clear eyes and red gills. Freeze the head separately.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": []
+  },
+  "pangas": {
+   "tip_bn": "দাম কম, কাঁটা কম; শিশুদের জন্য ভালো। কেনার দিনই রান্না বা ফ্রিজারে রাখুন।",
+   "tip_en": "Cheap and has few bones, good for children. Cook or freeze the same day.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": []
+  },
+  "tilapia": {
+   "tip_bn": "জীবন্ত বা টাটকা মাছ কিনুন; কেটে ফ্রিজারে রাখলে দুই সপ্তাহ ভালো থাকে।",
+   "tip_en": "Buy live or very fresh; cleaned and frozen, it keeps two weeks.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": []
+  },
+  "shrimp-golda": {
+   "tip_bn": "মাথা শক্ত ও খোসা চকচকে দেখে কিনুন; কেনার দিনই ফ্রিজারে রাখুন।",
+   "tip_en": "Look for firm heads and shiny shells; freeze the same day.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": [
+    9,
+    10,
+    11
+   ]
+  },
+  "rice-coarse": {
+   "tip_bn": "ঢাকনা দেওয়া পাত্রে শুকনো জায়গায় রাখুন; কয়েকটি শুকনো মরিচ দিলে পোকা কম হয়।",
+   "tip_en": "Keep in a covered container somewhere dry; a few dried chilies help keep insects away.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": []
+  },
+  "lentil-coarse": {
+   "tip_bn": "বায়ুরোধী পাত্রে রাখুন; কয়েক মাস ভালো থাকে।",
+   "tip_en": "Keep in an airtight container; lasts for months.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": []
+  },
+  "egg-farm": {
+   "tip_bn": "ফ্রিজে রাখুন; ভাসলে ডিমটি পুরনো।",
+   "tip_en": "Keep in the fridge; if an egg floats in water, it is old.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": []
+  },
+  "chicken-broiler": {
+   "tip_bn": "কেনার দিনই রান্না করুন বা ফ্রিজারে রাখুন; গোলাপি ও গন্ধহীন মাংস বেছে নিন।",
+   "tip_en": "Cook or freeze the same day; choose pink meat with no smell.",
+   "note_bn": null,
+   "note_en": null,
+   "season_months": []
+  }
  }
 }

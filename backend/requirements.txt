@@ -8,3 +8,5 @@ beautifulsoup4>=4.12
 python-multipart>=0.0.9
 Pillow>=10
 anthropic>=0.80
+alembic>=1.13
+psycopg[binary]>=3.1

@@ -75,3 +75,28 @@ class Comparison(BaseModel):
     item: ItemOut
     reference: MarketPrice | None  # city average, for context
     markets: list[MarketPrice]
+
+
+class Tips(BaseModel):
+    tip_bn: str
+    tip_en: str
+    note_bn: str | None
+    note_en: str | None
+    season_months: list[int]
+
+
+class Recommendation(BaseModel):
+    item: ItemOut
+    date: date
+    price_min: float
+    price_max: float
+    source: str
+    below_avg_pct: float  # how far below its 30-day average the price is (negative = above)
+    change_week_pct: float | None
+    in_season: bool
+
+
+class Recommendations(BaseModel):
+    good_buys: list[Recommendation]
+    rising: list[Recommendation]
+    in_season: list[Recommendation]
