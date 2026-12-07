@@ -86,15 +86,34 @@ provider if traffic grows.
 
 ## Photo recognition
 
-Two recognizers, chosen with `VISION_BACKEND` (default `auto`):
+Two recognizers, chosen with `VISION_BACKEND`. **The project uses `clip` (free) by default.**
 
 | Backend | Setup | Cost | Notes |
 |---|---|---|---|
 | `claude` | `ANTHROPIC_API_KEY=...` (or `ant auth login`) | Paid per photo (roughly under 1 US cent each with `claude-opus-5-5`; change with `VISION_MODEL`) | Best accuracy with no training data. Photos are shrunk to 1024 px first |
 | `clip` | `pip install -r requirements-vision.txt` (PyTorch, large) | Free, runs on your server | Zero-shot at first; gets better after training on real photos |
 
-`auto` uses Claude when an API key is set, otherwise CLIP if PyTorch is installed, otherwise
-the endpoint answers 503 and the app shows a message.
+`VISION_BACKEND=auto` uses Claude when an API key is set, otherwise CLIP. If the chosen
+recognizer isn't installed, the endpoint answers 503 and the app shows a message.
+
+### Set up the free CLIP recognizer
+
+```bash
+cd backend
+# CPU-only PyTorch is much smaller than the default GPU build:
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements-vision.txt
+uvicorn app.main:app --reload
+```
+
+The first photo takes a minute: CLIP downloads its weights (about 600 MB) once and caches
+them. Later photos take about a second on a normal laptop CPU. To try it, open the app, tap
+the photo button and pick a photo, for example a tilapia. Or from a terminal:
+`curl -F photo=@tilapia.jpg http://localhost:8000/api/recognize`.
+
+Without training, CLIP often mixes up similar fish (rui, katla, tilapia). Each confirmed or
+corrected photo in the app is saved for training; run `python -m app.vision.train` once you
+have about 20 photos per item.
 
 **Getting better over time:** when a shopper taps "Yes, correct" or picks the right item, the
 photo is saved under `backend/data/photos/<item>/`. Once you have about 20+ photos per item,

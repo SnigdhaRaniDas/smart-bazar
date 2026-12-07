@@ -92,3 +92,14 @@ def test_claude_backend_parses_structured_output(monkeypatch):
     assert calls["output_config"]["format"]["schema"] is SCHEMA
     assert calls["messages"][0]["content"][0]["source"]["media_type"] == "image/jpeg"
     assert "unknown" in SCHEMA["properties"]["guesses"]["items"]["properties"]["slug"]["enum"]
+
+
+def test_clip_is_default_and_reports_missing_install(monkeypatch):
+    import importlib.util
+
+    monkeypatch.delenv("VISION_BACKEND", raising=False)
+    monkeypatch.setattr(importlib.util, "find_spec", lambda name: None)
+    vision.get_recognizer.cache_clear()
+    with pytest.raises(vision.VisionUnavailable, match="CLIP"):
+        vision.get_recognizer()
+    vision.get_recognizer.cache_clear()

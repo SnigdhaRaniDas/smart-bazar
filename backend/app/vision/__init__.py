@@ -7,8 +7,8 @@ Two interchangeable recognizers:
               offline, and gets better once you train it on real photos (see train.py).
               Needs `pip install -r requirements-vision.txt`.
 
-Pick one with VISION_BACKEND=claude|clip. The default, "auto", uses Claude when an API key is
-set, otherwise CLIP when PyTorch is installed.
+Pick one with VISION_BACKEND=claude|clip|auto. The project default is "clip" (free). "auto"
+uses Claude when an API key is set, otherwise CLIP when PyTorch is installed.
 """
 
 import importlib.util
@@ -61,7 +61,7 @@ def _has_claude_credentials() -> bool:
 
 @lru_cache(maxsize=1)
 def get_recognizer():
-    backend = os.getenv("VISION_BACKEND", "auto").lower()
+    backend = os.getenv("VISION_BACKEND", "clip").lower()
     if backend == "auto":
         if _has_claude_credentials():
             backend = "claude"
@@ -77,6 +77,10 @@ def get_recognizer():
 
         return ClaudeRecognizer()
     if backend == "clip":
+        if not (importlib.util.find_spec("open_clip") and importlib.util.find_spec("torch")):
+            raise VisionUnavailable(
+                "The free CLIP recognizer is not installed. Run: pip install -r requirements-vision.txt"
+            )
         from .clip_backend import ClipRecognizer
 
         return ClipRecognizer()
